@@ -31,11 +31,11 @@ public class PMAwas implements Scheme {
             if (income <= 300000) {
                 String d = "Name:" + name + ", Income:" + income + ", Category: EWS/LIG/MIG, Eligible:YES";
                 FileHandler.save("PMAY", d);
-                System.out.println("✅ " + name + ", based on income you are eligible to apply for PMAY.");
+                System.out.println(name + ", based on income you are eligible to apply for PMAY.");
             } else {
                 String d = "Name:" + name + ", Income:" + income + ", Eligible:NO";
                 FileHandler.save("PMAY", d);
-                System.out.println("❌ " + name + ", your income exceeds typical EWS/LIG thresholds.");
+                System.out.println(name + ", your income exceeds typical EWS/LIG thresholds.");
             }
         } catch (NumberFormatException e) {
             throw new RegisterException("Invalid number: " + e.getMessage());
