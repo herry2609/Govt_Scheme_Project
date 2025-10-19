@@ -17,5 +17,32 @@ public class PMAwas implements Scheme {
         System.out.println("--------------------------------------------------");
     }
 
-    
+    @Override
+    public void registerAndApply() throws RegisterException {
+        try {
+            System.out.print("Enter Applicant Name: ");
+            String name = sc.nextLine().trim();
+            System.out.print("Enter Annual Family Income (INR): ");
+            long income = Long.parseLong(sc.nextLine().trim());
+            if (name.isEmpty()) throw new RegisterException("Name required.");
+            if (income < 0) throw new RegisterException("Invalid income.");
+
+            // Eligibility example
+            if (income <= 300000) {
+                String d = "Name:" + name + ", Income:" + income + ", Category: EWS/LIG/MIG, Eligible:YES";
+                FileHandler.save("PMAY", d);
+                System.out.println("✅ " + name + ", based on income you are eligible to apply for PMAY.");
+            } else {
+                String d = "Name:" + name + ", Income:" + income + ", Eligible:NO";
+                FileHandler.save("PMAY", d);
+                System.out.println("❌ " + name + ", your income exceeds typical EWS/LIG thresholds.");
+            }
+        } catch (NumberFormatException e) {
+            throw new RegisterException("Invalid number: " + e.getMessage());
+        } catch (IOException ioe) {
+            System.out.println("Error saving registration: " + ioe.getMessage());
+        } finally {
+            System.out.println("Returned to PMAY menu.");
+        }
+    }
 }
