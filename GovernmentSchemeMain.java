@@ -1,0 +1,60 @@
+import java.util.Scanner;
+import Java_.*;
+
+public class GovernmentSchemeMain {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Scheme[] schemes = {
+            (Scheme) new PMKisan(),
+            new PMAwas(),
+            new JanDhan(),
+        };
+
+        String[] menu = {
+            "PM-KISAN (Farmers Support)",
+            "PMAY (Housing for All)",
+            "Pradhan Mantri Jan Dhan (Banking Inclusion)",
+        };
+
+        while (true) {
+            System.out.println("\n=== Government Scheme Information & Registration System ===");
+            for (int i = 0; i < menu.length; i++) {
+                System.out.println((i+1) + ". " + menu[i]);
+            }
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+
+            String choiceStr = sc.nextLine().trim();
+            int choice = -1;
+            try {
+                choice = Integer.parseInt(choiceStr);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+                continue;
+            }
+
+            if (choice == 0) {
+                System.out.println("Exiting. Thank you!");
+                break;
+            } else if (choice >= 1 && choice <= schemes.length) {
+                int idx = choice - 1;
+                schemes[idx].showDetails();
+                System.out.println("Do you want to register/apply? (yes/no)");
+                String apply = sc.nextLine().trim().toLowerCase();
+                if (apply.equals("yes")) {
+                    try {
+                        schemes[idx].registerAndApply();
+                    } catch (RegisterException rex) {
+                        System.out.println("Registration failed: " + rex.getMessage());
+                    }
+                } else {
+                    System.out.println("Returning to main menu.");
+                }
+            } else {
+                System.out.println("Invalid choice. Try again.");
+            }
+        }
+
+        sc.close();
+    }
+}
