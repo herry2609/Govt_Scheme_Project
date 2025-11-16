@@ -4,8 +4,8 @@ import Java_.*;
 public class GovernmentSchemeMain {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Scheme[] schemes = {
-            (Scheme) new PMKisan(),
+        Object[] schemes = {
+            new PMKisan(),
             new PMAwas(),
             new JanDhan(),
         };
@@ -38,12 +38,29 @@ public class GovernmentSchemeMain {
                 break;
             } else if (choice >= 1 && choice <= schemes.length) {
                 int idx = choice - 1;
-                schemes[idx].showDetails();
+                Object obj = schemes[idx];
+                if (obj instanceof PMKisan) {
+                    ((PMKisan) obj).showDetails();
+                } else if (obj instanceof PMAwas) {
+                    ((PMAwas) obj).showDetails();
+                } else if (obj instanceof JanDhan) {
+                    ((JanDhan) obj).showDetails();
+                } else {
+                    System.out.println("Unknown scheme selected.");
+                }
                 System.out.println("Do you want to register/apply? (yes/no)");
                 String apply = sc.nextLine().trim().toLowerCase();
                 if (apply.equals("yes")) {
                     try {
-                        schemes[idx].registerAndApply();
+                        if (obj instanceof PMKisan) {
+                            ((PMKisan) obj).registerAndApply();
+                        } else if (obj instanceof PMAwas) {
+                            ((PMAwas) obj).registerAndApply();
+                        } else if (obj instanceof JanDhan) {
+                            ((JanDhan) obj).registerAndApply();
+                        } else {
+                            System.out.println("Cannot register: unknown scheme type.");
+                        }
                     } catch (RegisterException rex) {
                         System.out.println("Registration failed: " + rex.getMessage());
                     }

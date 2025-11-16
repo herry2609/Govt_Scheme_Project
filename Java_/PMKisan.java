@@ -3,7 +3,7 @@ package Java_;
 import java.util.*;
 import java.io.*;
 
-public class PMKisan {
+public class PMKisan implements Scheme {
     private Scanner sc = new Scanner(System.in);
     public void showDetails(){
         System.out.println("PM-Kisan (Pradhan Mantri Kisan Yojana Nidhi)");
