@@ -29,11 +29,11 @@ public class Ujjwala implements Scheme {
             if (bpl.equals("yes")) {
                 String d = "Name:" + name + ", BPL:YES, Eligible:YES";
                 FileHandler.save("Ujjwala", d);
-                System.out.println("✅ " + name + ", you are eligible for Ujjwala connection. Visit your LPG distributor or CSC.");
+                System.out.println(name + ", you are eligible for Ujjwala connection. Visit your LPG distributor or CSC.");
             } else {
                 String d = "Name:" + name + ", BPL:NO, Eligible:NO";
                 FileHandler.save("Ujjwala", d);
-                System.out.println("❌ " + name + ", current program targets BPL households; check state variations.");
+                System.out.println(name + ", current program targets BPL households; check state variations.");
             }
         } catch (IOException ioe) {
             System.out.println("Error saving registration: " + ioe.getMessage());
