@@ -15,5 +15,30 @@ public class Ujjwala implements Scheme {
         System.out.println("Documents: Aadhaar, Ration Card, Address proof.");
         System.out.println("--------------------------------------------------");
     }
-    
+    @Override
+    public void registerAndApply() throws RegisterException {
+        try {
+            System.out.print("Enter Applicant (Woman) Name: ");
+            String name = sc.nextLine().trim();
+            System.out.print("Is your household BPL? (yes/no): ");
+            String bpl = sc.nextLine().trim().toLowerCase();
+
+            if (name.isEmpty()) throw new RegisterException("Name required.");
+            if (!bpl.equals("yes") && !bpl.equals("no")) throw new RegisterException("Answer yes or no.");
+
+            if (bpl.equals("yes")) {
+                String d = "Name:" + name + ", BPL:YES, Eligible:YES";
+                FileHandler.save("Ujjwala", d);
+                System.out.println("✅ " + name + ", you are eligible for Ujjwala connection. Visit your LPG distributor or CSC.");
+            } else {
+                String d = "Name:" + name + ", BPL:NO, Eligible:NO";
+                FileHandler.save("Ujjwala", d);
+                System.out.println("❌ " + name + ", current program targets BPL households; check state variations.");
+            }
+        } catch (IOException ioe) {
+            System.out.println("Error saving registration: " + ioe.getMessage());
+        } finally {
+            System.out.println("Returned to Ujjwala menu.");
+        }
+    }
 }
