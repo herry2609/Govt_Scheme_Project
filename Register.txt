@@ -1,0 +1,24 @@
+Scheme Name: PM-KISAN
+Details: Farmer:Herry Raval, Land:21.0 ha, Eligible: NO
+Registered At: 2025-11-20T19:49:19.131205500
+--------------------------------------------------
+Scheme Name: PMAY
+Details: Name:Daksh Prajapati, Income:550000, Eligible:NO
+Registered At: 2025-11-20T19:50:00.509924300
+--------------------------------------------------
+Scheme Name: JanDhan
+Details: Name:Sujal Patel, AlreadyHasAccount:YES
+Registered At: 2025-11-20T19:50:42.313607900
+--------------------------------------------------
+Scheme Name: JanDhan
+Details: Name:Het Patel, NeedAccount:YES
+Registered At: 2025-11-20T19:50:59.340881600
+--------------------------------------------------
+Scheme Name: Ujjwala
+Details: Name:XYZ, BPL:YES, Eligible:YES
+Registered At: 2025-11-20T19:51:43.369151200
+--------------------------------------------------
+Scheme Name: Ujjwala
+Details: Name:ABC, BPL:NO, Eligible:NO
+Registered At: 2025-11-20T19:51:56.709048300
+--------------------------------------------------

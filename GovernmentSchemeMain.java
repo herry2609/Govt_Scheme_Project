@@ -14,6 +14,7 @@ public class GovernmentSchemeMain {
             "PM-KISAN (Farmers Support)",
             "PMAY (Housing for All)",
             "Pradhan Mantri Jan Dhan (Banking Inclusion)",
+            "Pradhan Mantri Ujjwala Yojana (LPG Connections)"
         };
         while (true) {
             System.out.println("\n=== Government Scheme Information & Registration System ===");
